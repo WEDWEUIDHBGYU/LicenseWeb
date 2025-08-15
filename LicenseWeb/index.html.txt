@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Client Activation</title></head>
+<body>
+<h2>Activate License</h2>
+<form id="activateForm">
+    Key: <input type="text" id="key"/><br/>
+    HWID: <input type="text" id="hwid"/><br/>
+    IP: <input type="text" id="ip"/><br/>
+    <button type="submit">Activate</button>
+</form>
+
+<script>
+document.getElementById('activateForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const key = document.getElementById('key').value;
+    const hwid = document.getElementById('hwid').value;
+    const ip = document.getElementById('ip').value;
+
+    const res = await fetch('/activate', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ key, hwid, ip })
+    });
+    const data = await res.json();
+    alert(data.msg);
+};
+</script>
+</body>
+</html>

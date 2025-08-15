@@ -1,0 +1,13 @@
+local licenseKey = "ABC123"
+local hwid = "HWID123"
+local serverIP = "45.137.98.56"
+
+PerformHttpRequest("http://"..serverIP..":3000/activate", function(err, text, headers)
+    local result = json.decode(text)
+    if result.status ~= "OK" then
+        print("^1License check failed! Reason: "..result.msg.."^0")
+        os.exit()
+    else
+        print("^2License valid, script running...^0")
+    end
+end, "POST", json.encode({ key = licenseKey, hwid = hwid, ip = serverIP }), { ["Content-Type"] = "application/json" })
